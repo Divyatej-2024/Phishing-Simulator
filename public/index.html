@@ -32,10 +32,10 @@
 
     <section id="authView" class="panel">
       <h2>Welcome</h2>
-      <p>Train with realistic phishing simulations inspired by enterprise platforms, redesigned as a standalone app with modern features.</p>
+      <p>Practise recognising suspicious messages using fictional learning examples. Never enter real credentials or personal information.</p>
       <form id="loginForm" class="stack">
-        <label for="usernameInput">Analyst Name</label>
-        <input id="usernameInput" maxlength="40" placeholder="Enter your name" required>
+        <label for="usernameInput">Practice alias</label>
+        <input id="usernameInput" maxlength="40" placeholder="Choose a fictional alias" autocomplete="off" required>
         <button type="submit">Enter Lab</button>
       </form>
     </section>
@@ -73,7 +73,7 @@
           </div>
           <div class="stack">
             <label class="toggle-row">
-              <input id="timerToggle" type="checkbox" checked>
+              <input id="timerToggle" type="checkbox">
               <span>Enable per-scenario timer</span>
             </label>
             <label for="timePerQuestion" class="mono">Time per scenario (seconds)</label>
@@ -160,7 +160,7 @@
 
         <div id="optionContainer" class="stack"></div>
 
-        <div id="feedbackPanel" class="feedback hidden">
+        <div id="feedbackPanel" class="feedback hidden" role="status" aria-live="polite">
           <h4 id="feedbackTitle">Feedback</h4>
           <p id="feedbackBody"></p>
         </div>
