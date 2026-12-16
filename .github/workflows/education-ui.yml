@@ -1,0 +1,24 @@
+name: Chromium regression checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest pytest-playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Serve test page
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 --directory public > /tmp/test-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: python -m pytest -q tests/browser
